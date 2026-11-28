@@ -1,9 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { ToastContainer } from 'react-toastify';
-import "react-toastify/dist/ReactToastify.css";
-import { ConfirmationDialogProvider } from './providers/ConfirmDialogContext';
-import { RouterConfig } from './routes/RouterConfig';
+import App from './App';
 import './styles/index.css';
 
 const root = ReactDOM.createRoot(
@@ -11,9 +8,6 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <React.StrictMode>
-    <ConfirmationDialogProvider>
-      <RouterConfig />
-      <ToastContainer />
-    </ConfirmationDialogProvider>
+    <App />
   </React.StrictMode>
 );
