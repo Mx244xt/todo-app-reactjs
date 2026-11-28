@@ -16,6 +16,9 @@ const ShowTodosSort = (props: ShowTodosSortType) => {
         <option >作成日 降順</option>
         <option >タイトル 昇順</option>
         <option >タイトル 降順</option>
+        <option >優先度 高い順</option>
+        <option >優先度 低い順</option>
+        <option >期限 近い順</option>
       </select>
     </div>);
 };

@@ -36,6 +36,8 @@ export interface TodoPropsType {
   onDeleteTodo: (id: string) => void;
   onCompletedTodo: (id: string, completed: boolean) => void;
   onEditTodo: (id: string, text: string) => void;
+  onUpdateTodoMeta?: (id: string, partial: Partial<TodoType>) => void;
+  onDeleteCompletedTodos?: () => void;
 }
 
 export interface ResponseTodoType {

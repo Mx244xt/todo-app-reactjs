@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import useFirebaseApi from '../../../api/useFirebaseApi';
 import { useCookiesHooks, useLoading } from '../../../hooks';
 import { todoListType } from '../../../lib/validationShema';
+import { applyMetaMap } from '../../../lib/todoMeta';
 
 export interface initialTodosStateType {
   setOriginTodo: React.Dispatch<React.SetStateAction<TodoType[]>>;
@@ -45,7 +46,8 @@ const useGetTodos = ({ setTodos }: { setTodos: React.Dispatch<React.SetStateActi
         const todoList = response.todoList;
         if (todoList.length <= 0) return;
         const sortList = todoList.sort((a: TodoType, b: TodoType) => a.index - b.index);
-        setTodos(sortList);
+        // 拡張フィールド（優先度・タグ等）はクライアント側メタから復元してマージする
+        setTodos(applyMetaMap(sortList));
         return;
       } catch (error) {
         getError();

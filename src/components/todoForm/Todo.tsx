@@ -9,6 +9,8 @@ import useCompleted from './hooks/useCompleted';
 import useDeleteTodo from './hooks/useDeleteTodo';
 import useEditTodo from './hooks/useEditTodo';
 import { format } from 'date-fns';
+import TodoMetaPanel from './TodoMetaPanel';
+import { DEADLINE_LABEL, getDeadlineStatus, normalizePriority, normalizeTags, subtaskProgress } from '../../lib/todoFeatures';
 
 const Todo = ({ ...props }: TodoPropsType) => {
 
@@ -49,6 +51,22 @@ const Todo = ({ ...props }: TodoPropsType) => {
             <img className='h-5 w-5' src='/images/information_icon.svg' alt='↓' />
           </button>
         </div>
+        {(() => {
+          const status = getDeadlineStatus(props.todo);
+          const progress = subtaskProgress(props.todo);
+          const tags = normalizeTags(props.todo);
+          if (status === 'none' && tags.length === 0 && progress.total === 0 && normalizePriority(props.todo) !== 'high') return null;
+          return (
+            <div className='flex flex-wrap gap-1 px-2 pb-1 text-xs'>
+              {status === 'overdue' && <span className='bg-red-500 text-white rounded px-1'>{DEADLINE_LABEL.overdue}</span>}
+              {status === 'today' && <span className='bg-red-400 text-white rounded px-1'>{DEADLINE_LABEL.today}</span>}
+              {status === 'soon' && <span className='bg-yellow-400 text-black rounded px-1'>{DEADLINE_LABEL.soon}</span>}
+              {normalizePriority(props.todo) === 'high' && <span className='bg-orange-500 text-white rounded px-1'>優先度:高</span>}
+              {tags.map((tag) => <span key={tag} className='bg-blue-100 dark:bg-blue-900 rounded px-1'>#{tag}</span>)}
+              {progress.total > 0 && <span className='bg-gray-200 dark:bg-gray-600 rounded px-1'>サブタスク {progress.done}/{progress.total}</span>}
+            </div>
+          );
+        })()}
         {editProps.isShowdrop &&
           <div className='flex  justify-between p-1 pl-2 border-t'>
             <div className=''>
@@ -71,6 +89,7 @@ const Todo = ({ ...props }: TodoPropsType) => {
             </div>
           </div>
         }
+        {editProps.isShowdrop && <TodoMetaPanel todo={props.todo} onUpdateTodoMeta={props.onUpdateTodoMeta} />}
       </ form >
       <p className='text-red-400'>{editProps.errors.todo?.message}</p>
       <p className='text-red-400'>{completedProps.errors.todo?.message}</p>

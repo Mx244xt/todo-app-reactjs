@@ -1,4 +1,5 @@
 import { ShowTodosSortType } from "../ShowTodosSort";
+import { sortByPriority } from "../../../lib/todoFeatures";
 
 const useShowTodosSort = ({ todos, setTodos }: ShowTodosSortType) => {
   const sortedTodos = [...todos];
@@ -19,6 +20,19 @@ const useShowTodosSort = ({ todos, setTodos }: ShowTodosSortType) => {
         break;
       case ("タイトル 降順"):
         sortedTodos.sort((a, b) => a.text.localeCompare(b.text));
+        break;
+      case ("優先度 高い順"):
+        setTodos(sortByPriority(todos, "asc"));
+        return;
+      case ("優先度 低い順"):
+        setTodos(sortByPriority(todos, "desc"));
+        return;
+      case ("期限 近い順"):
+        sortedTodos.sort((a, b) => {
+          const ax = new Date(a.deadLine).getTime() || Number.MAX_SAFE_INTEGER;
+          const bx = new Date(b.deadLine).getTime() || Number.MAX_SAFE_INTEGER;
+          return (ax <= 0 ? Number.MAX_SAFE_INTEGER : ax) - (bx <= 0 ? Number.MAX_SAFE_INTEGER : bx);
+        });
         break;
       default:
         sortedTodos.sort((a, b) => a.index - b.index);
