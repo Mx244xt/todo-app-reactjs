@@ -33,10 +33,10 @@ const InputPassword = ({ title, id, register, errors, placeholder }: InputPasswo
 
   return (
     <>
-      <label className='space-y-3 flex mt-5' htmlFor="password">{title}</label>
+      <label className='space-y-3 flex mt-5 dark:text-gray-200' htmlFor="password">{title}</label>
       <div className="flex items-center">
         <input
-          className='w-full py-2 px-2 rounded shadow border-gray-400 border'
+          className='w-full py-2 px-2 rounded shadow border-gray-400 border dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600'
           type={showPassword ? "text" : "password"}
           id={id}
           {...register}

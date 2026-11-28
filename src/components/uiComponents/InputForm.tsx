@@ -27,9 +27,9 @@ const InputForm = ({ title, type, id, register, errors, placeholder }: InputProp
 
   return (
     <>
-      {title !== "" && <label className='space-y-3 flex mt-5' htmlFor={type}>{title}</label>}
+      {title !== "" && <label className='space-y-3 flex mt-5 dark:text-gray-200' htmlFor={type}>{title}</label>}
       <input
-        className='w-full py-2 px-2 rounded shadow border-gray-400 border'
+        className='w-full py-2 px-2 rounded shadow border-gray-400 border dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600'
         type={type}
         id={id}
         {...register}

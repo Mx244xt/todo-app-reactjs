@@ -26,7 +26,7 @@ const TodoInputFrom = ({ todoDate, isEditing, editedTaskText, isCompleted, input
               ref(e);
             }}
             type='text'
-            className='mr-2 py-1 px-2 w-full rounded border-gray-400 border'
+            className='mr-2 py-1 px-2 w-full rounded border-gray-400 border dark:bg-gray-600 dark:text-gray-100 dark:border-gray-500'
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
               setEditedTaskText(e.target.value);
               onChange(e);
@@ -41,7 +41,7 @@ const TodoInputFrom = ({ todoDate, isEditing, editedTaskText, isCompleted, input
             <span className='text-gray-400 line-through flex items-center break-all' >{editedTaskText}</span>
           ) :
             isEqual(todoDate, new Date(0)) || add(new Date(), { days: 6 }) < todoDate ? (
-              <span className='text-black flex items-centr break-all' >{editedTaskText}</span>
+              <span className='text-black dark:text-gray-100 flex items-centr break-all' >{editedTaskText}</span>
             ) : (
               add(new Date(), { days: 2 }) > todoDate ? (
                 <span className='text-red-500 flex items-centr break-all' >{editedTaskText}</span>
