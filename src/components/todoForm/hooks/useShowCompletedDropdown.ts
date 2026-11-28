@@ -1,5 +1,6 @@
 import { TodoType } from "@/types";
 import { ShowTodoStateType } from "../ShowCompletedDropdown";
+import { filterByTag } from "../../../lib/todoFeatures";
 
 // キーワード検索：タスク名とメモを対象に、大文字小文字を区別せず部分一致で絞り込む
 export const filterByKeyword = (todos: TodoType[], keyword: string): TodoType[] => {
@@ -14,7 +15,7 @@ export const filterByKeyword = (todos: TodoType[], keyword: string): TodoType[] 
 const useShowCompletedDropdown = ({ todos, setDropDownState, setShowTodos }: ShowTodoStateType) => {
 
   // 完了状態フィルタとキーワード検索を組み合わせて表示対象を決める
-  const handleFilterTodos = (e: string, keyword: string = "") => {
+  const handleFilterTodos = (e: string, keyword: string = "", tag: string = "") => {
     setDropDownState(e);
     let filtered: TodoType[];
     switch (e) {
@@ -28,7 +29,7 @@ const useShowCompletedDropdown = ({ todos, setDropDownState, setShowTodos }: Sho
         filtered = todos;
         break;
     }
-    setShowTodos(filterByKeyword(filtered, keyword));
+    setShowTodos(filterByTag(filterByKeyword(filtered, keyword), tag));
   };
 
   return { handleFilterTodos };
