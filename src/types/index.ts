@@ -1,4 +1,8 @@
 
+export type Priority = "high" | "medium" | "low";
+export type Recurrence = "none" | "daily" | "weekly" | "monthly";
+export interface Subtask { id: string; text: string; completed: boolean; }
+
 export interface TodoType {
   id: string;
   index: number;
@@ -9,6 +13,11 @@ export interface TodoType {
   uid: string;
   memo: string;
   deadLine: Date;
+  // 第2段階の拡張フィールド（すべて任意・後方互換。保存はクライアント側メタ）
+  priority?: Priority;
+  tags?: string[];
+  recurrence?: Recurrence;
+  subtasks?: Subtask[];
 }
 
 export interface TodoPropsTypes {
@@ -27,6 +36,8 @@ export interface TodoPropsType {
   onDeleteTodo: (id: string) => void;
   onCompletedTodo: (id: string, completed: boolean) => void;
   onEditTodo: (id: string, text: string) => void;
+  onUpdateTodoMeta?: (id: string, partial: Partial<TodoType>) => void;
+  onDeleteCompletedTodos?: () => void;
 }
 
 export interface ResponseTodoType {
