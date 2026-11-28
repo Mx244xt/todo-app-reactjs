@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  background-color: #edf0f2;
+}
+
+html.dark body {
+  background-color: #111827;
+}

@@ -27,7 +27,7 @@ const Todo = ({ ...props }: TodoPropsType) => {
 
   return (
     <>
-      <form onSubmit={editProps.handleSubmit(editProps.handleSave)} ref={sortProps.setNodeRef} style={style} className='flex flex-col  bg-white border-l-4 border-blue-500 rounded shadow relative'>
+      <form onSubmit={editProps.handleSubmit(editProps.handleSave)} ref={sortProps.setNodeRef} style={style} className='flex flex-col  bg-white dark:bg-gray-700 dark:text-gray-100 border-l-4 border-blue-500 rounded shadow relative'>
         <div className='flex items-center justify-between'>
           <TodoSrot
             id={props.todo.id}
@@ -55,14 +55,14 @@ const Todo = ({ ...props }: TodoPropsType) => {
               <p className='mr-2 text-base'>メモ</p>
               {!editProps.isEditing
                 ? <p className='break-all text-sm pr-2'>{editProps.todoMemo}</p>
-                : <input type="text" name='memo' onChange={(e) => editProps.handleChangeMemo(e)} className='border' value={editProps.todoMemo} />
+                : <input type="text" name='memo' onChange={(e) => editProps.handleChangeMemo(e)} className='border dark:bg-gray-600 dark:border-gray-500' value={editProps.todoMemo} />
               }
             </div>
             <div className=''>
               <p className='mr-2'>期日</p>
               {!editProps.isEditing
                 ? <p>{editProps.todoDate > new Date(0) ? format(editProps.todoDate, 'yyyy年MM月dd日') : null}</p>
-                : <input type="date" className='border' name="date" onChange={(e) => editProps.handleChangeDate(e)} disabled={!editProps.isEditing} value={editProps.todoDate > new Date(0) ? format(editProps.todoDate, 'yyyy-MM-dd') : ''} />
+                : <input type="date" className='border dark:bg-gray-600 dark:border-gray-500' name="date" onChange={(e) => editProps.handleChangeDate(e)} disabled={!editProps.isEditing} value={editProps.todoDate > new Date(0) ? format(editProps.todoDate, 'yyyy-MM-dd') : ''} />
               }
               {editProps.isEditing ?
                 <button type='button' className='ml-3' onClick={() => editProps.setTodoDate(new Date(0))}>x</button>

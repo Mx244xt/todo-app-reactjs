@@ -18,8 +18,18 @@
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
     <title>Todoアプリ</title>
+    <script>
+      // 初回描画前にテーマを確定し、ダークモード時のチラつきを防ぐ（useDarkMode と同じ判定）
+      (function () {
+        var stored = null;
+        try { stored = window.localStorage.getItem("todo-app-theme"); } catch (e) { }
+        if (stored === "dark" || (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
   </head>
-  <body style="background-color: #EDF0F2;">
+  <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/index.tsx"></script>
